@@ -1,214 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkForce 360 — Web Admin</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --border: #1e293b;
-      --accent: #34d399;
-      --glow: rgba(52, 211, 153, 0.3);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 24px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    .admin-stage {
-      width: 164px;
-      height: 112px;
-      margin: 0 auto 24px;
-      border-radius: 14px;
-      background: #0b1220;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      box-shadow: 0 0 30px var(--glow);
-      padding: 10px;
-      display: grid;
-      grid-template-columns: 34px 1fr;
-      gap: 8px;
-    }
-    .sidebar {
-      background: #111c33;
-      border-radius: 8px;
-      padding: 6px 5px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .nav-dot {
-      height: 6px;
-      border-radius: 4px;
-      background: #334155;
-      animation: navPulse 1.8s ease-in-out infinite;
-    }
-    .nav-dot.active { background: var(--accent); }
-    .nav-dot:nth-child(2) { animation-delay: 0.25s; }
-    .nav-dot:nth-child(3) { animation-delay: 0.5s; }
-    .nav-dot:nth-child(4) { animation-delay: 0.75s; }
-    .main-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .kpi {
-      height: 22px;
-      border-radius: 6px;
-      background: #162238;
-      border: 1px solid #1e293b;
-      animation: kpiPulse 2s ease-in-out infinite;
-    }
-    .kpi:nth-child(2) { animation-delay: 0.3s; }
-    .kpi:nth-child(3) { animation-delay: 0.6s; }
-    .chart-box {
-      flex: 1;
-      border-radius: 8px;
-      background: #111c33;
-      padding: 8px;
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-    }
-    .chart-bar {
-      flex: 1;
-      border-radius: 3px 3px 0 0;
-      background: linear-gradient(180deg, var(--accent), #059669);
-      transform-origin: bottom;
-      animation: barGrow 1.5s ease-in-out infinite;
-    }
-    .chart-bar:nth-child(1) { height: 45%; animation-delay: 0s; }
-    .chart-bar:nth-child(2) { height: 80%; animation-delay: 0.2s; }
-    .chart-bar:nth-child(3) { height: 60%; animation-delay: 0.4s; }
-    .chart-bar:nth-child(4) { height: 95%; animation-delay: 0.6s; }
-    .chart-bar:nth-child(5) { height: 70%; animation-delay: 0.8s; }
-    @keyframes navPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-    @keyframes kpiPulse {
-      0%, 100% { border-color: #1e293b; }
-      50% { border-color: rgba(52, 211, 153, 0.55); }
-    }
-    @keyframes barGrow {
-      0%, 100% { transform: scaleY(0.7); opacity: 0.8; }
-      50% { transform: scaleY(1); opacity: 1; }
-    }
-    h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-    .bar {
-      height: 4px;
-      width: 100%;
-      background: #1e293b;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-    .bar > span {
-      display: block;
-      height: 100%;
-      width: 45%;
-      background: linear-gradient(90deg, #10b981, #34d399);
-      border-radius: 999px;
-      animation: loadingSlide 1.2s ease-in-out infinite;
-    }
-    @keyframes loadingSlide {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(260%); }
-    }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .btn:hover { background: rgba(52, 211, 153, 0.22); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>WorkForce 360 Admin | Opening workspace</title>
+<noscript><meta http-equiv="refresh" content="2;url=https://postposted-columbus-conversion-peas.trycloudflare.com/"></noscript>
+<style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#182521;background:#f4f7f6;font-synthesis:none}
+*{box-sizing:border-box;letter-spacing:0}body{margin:0;min-height:100svh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 7%;gap:16px;font-size:12px;color:#64736d}
+header{border-bottom:1px solid #dce4df}header strong{color:#233e32;font-size:14px}.badge{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:#168357;border-radius:50%}
+main{flex:1;display:grid;place-content:center;text-align:center;padding:48px 24px;overflow:hidden}
+.visual{position:relative;width:260px;height:160px;margin:0 auto 36px}.monitor{position:absolute;width:176px;height:113px;left:42px;top:8px;border:3px solid #254738;border-radius:8px;background:#fff;box-shadow:0 12px 30px #24493612;padding:12px}
+.screen{height:78px;background:#e9f2ed;border-radius:3px;display:grid;grid-template-columns:24px 1fr;gap:8px;padding:10px;overflow:hidden}.rail{background:#b8d6c5;border-radius:2px}.rows{display:flex;flex-direction:column;gap:7px;padding-top:3px}.rows i{height:7px;background:#84b99b;border-radius:2px;animation:scan 1.8s ease-in-out infinite}.rows i:nth-child(2){width:70%;animation-delay:.2s}.rows i:nth-child(3){width:85%;animation-delay:.4s}
+.stand{position:absolute;top:121px;left:117px;width:26px;height:17px;background:#254738}.stand:after{content:'';position:absolute;top:16px;left:-24px;width:74px;height:5px;background:#254738;border-radius:3px}
+.tag{position:absolute;right:12px;bottom:12px;background:#e2eeff;border:1px solid #bad1f1;padding:10px;border-radius:6px;transform:rotate(8deg)}.barcode{width:42px;height:28px;background:repeating-linear-gradient(90deg,#376093 0 2px,transparent 2px 5px,#376093 5px 6px,transparent 6px 9px)}
+.check{position:absolute;left:15px;bottom:30px;width:34px;height:34px;background:#177c51;color:white;border:4px solid #f4f7f6;border-radius:50%;font-size:19px;line-height:26px}
+.eyebrow{color:#22784f;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px}h1{font-size:32px;line-height:1.2;margin:12px 0;overflow-wrap:anywhere;max-width:600px}p{font-size:15px;line-height:1.6;color:#64736d;margin:0 auto;max-width:360px}
+.progress{height:3px;background:#dae6df;width:180px;overflow:hidden;margin:28px auto 14px;border-radius:2px}.progress:after{content:'';display:block;width:45%;height:100%;background:#20845b;animation:travel 1.6s ease-in-out infinite}.status{font-size:12px}
+a{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin:28px auto 0;min-height:46px;padding:12px 22px;background:#213f31;color:#fff;text-decoration:none;border-radius:6px;font-size:14px;font-weight:600}a:hover{background:#306246}a:focus-visible{outline:3px solid #467fc0;outline-offset:4px}footer{border-top:1px solid #dce4df}
+@keyframes travel{from{transform:translateX(-110%)}to{transform:translateX(330%)}}@keyframes scan{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important}.progress:after{width:100%}}
+@media(max-width:480px){header,footer{padding:18px 22px}header .badge{display:none}main{padding:36px 22px}h1{font-size:27px}footer{font-size:11px;flex-wrap:wrap}}
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="admin-stage" aria-hidden="true">
-      <div class="sidebar">
-        <div class="nav-dot active"></div>
-        <div class="nav-dot"></div>
-        <div class="nav-dot"></div>
-        <div class="nav-dot"></div>
-      </div>
-      <div class="main-pane">
-        <div class="kpi-row">
-          <div class="kpi"></div>
-          <div class="kpi"></div>
-          <div class="kpi"></div>
-        </div>
-        <div class="chart-box">
-          <div class="chart-bar"></div>
-          <div class="chart-bar"></div>
-          <div class="chart-bar"></div>
-          <div class="chart-bar"></div>
-          <div class="chart-bar"></div>
-        </div>
-      </div>
-    </div>
-    <h1>WorkForce 360 Web Admin</h1>
-    <p id="status">Loading Enterprise Admin Console...</p>
-    <div class="bar"><span></span></div>
-    <a id="fallbackLink" class="btn" href="#">Open Admin Console</a>
-  </main>
-
-  <script>
-    // Replace with your live Web Admin VPS URL (e.g. "https://admin.yourdomain.com/login")
-    const TARGET_URL = "https://YOUR_ADMIN_VPS_URL/login";
-    const REDIRECT_DELAY_MS = 1200;
-
-    const link = document.getElementById("fallbackLink");
-    const status = document.getElementById("status");
-
-    if (TARGET_URL.includes("YOUR_ADMIN_VPS_URL")) {
-      status.textContent = "Set TARGET_URL in index.html to your Admin VPS URL.";
-      link.style.display = "none";
-    } else {
-      link.href = TARGET_URL;
-      setTimeout(() => {
-        window.location.replace(TARGET_URL);
-      }, REDIRECT_DELAY_MS);
-    }
-  </script>
-</body>
-</html>
+<header><strong>IT / WORKSPACE</strong><span class="badge"><span class="dot"></span>Asset management portal</span></header>
+<main><div>
+<div class="visual" aria-hidden="true"><div class="monitor"><div class="screen"><div class="rail"></div><div class="rows"><i></i><i></i><i></i></div></div></div><div class="stand"></div><div class="tag"><div class="barcode"></div></div><div class="check">&#10003;</div></div>
+<div class="eyebrow">Everything in its place</div>
+<h1>WorkForce 360 Admin</h1>
+<p>Your assets. Your team. One workspace.</p>
+<div class="progress" aria-hidden="true"></div>
+<p class="status" role="status">Opening your workspace...</p>
+<a id="destination" href="https://postposted-columbus-conversion-peas.trycloudflare.com/">Open workspace <span aria-hidden="true">&#8594;</span></a>
+</div></main>
+<footer><span>IT Asset Manager</span><span>Inventory &middot; Handovers &middot; Audit</span></footer>
+<script>setTimeout(function(){window.location.replace(document.getElementById('destination').href)},1400);</script>
+</body></html>
